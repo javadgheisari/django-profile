@@ -1,104 +1,29 @@
 {% extends 'base.html' %}
-{% comment %} {% load static %} {% endcomment %}
-
+{% block title %}Writing — Javad Gheisari{% endblock %}
 {% block content %}
-    <div class="text-light container">
-        
-        <div class="text-center mt-5">
-            {% if keyword_filter %}
-            <a class="text-decoration-none text-secondary px-4" href="{% url 'me' %}">   
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-house-fill" viewBox="0 0 16 16">
-                    <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z"/>
-                    <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6Z"/>
-                </svg>
-            </a>
-            <a class="text-decoration-none text-secondary px-4" href="{% url 'blog' %}">   
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-bookmark-x" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M6.146 5.146a.5.5 0 0 1 .708 0L8 6.293l1.146-1.147a.5.5 0 1 1 .708.708L8.707 7l1.147 1.146a.5.5 0 0 1-.708.708L8 7.707 6.854 8.854a.5.5 0 1 1-.708-.708L7.293 7 6.146 5.854a.5.5 0 0 1 0-.708"/>
-                    <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1z"/>
-                </svg>
-            </a>
-            {% else %}
-            <a class="text-decoration-none text-secondary" href="{% url 'me' %}">   
-    		<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-house-fill" viewBox="0 0 16 16">
-                    <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z"/>
-                    <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293l6-6Z"/>
-                </svg>
-            </a>
-            {% endif %}
-        </div>
-        <div class="dropdown">
-            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                Keywords
-            </button>
-            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                {% for keyword in keywords %}
-                    {% if keyword_filter and keyword.name == keyword_name %}
-                        <li><a style="color: #37827b;" class="dropdown-item disabled" href="{% url 'blog_with_keyword' keyword.name %}" aria-current="true">{{ keyword.name }}</a></li>
-                    {% else %}
-                        <li><a class="dropdown-item" href="{% url 'blog_with_keyword' keyword.name %}">{{ keyword.name }}</a></li>
-                    {% endif %}
-                {% endfor %}
-            </ul>
-        </div>
-
-        <div class="mt-5">
-            {% comment %} <div class="row">
-                {% for blog in blogs %}
-                    <div class="m-3">
-                        <h3>{{blog.title|wordwrap:40|linebreaks}}</h3>
-                        <div class="row">
-                            <p class="text-muted mb-2 col-md-6" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{blog.description.plain|slice:"100"}}</p>
-                            <a class="btn btn-success btn-sm w-25 ms-auto mx-4 col-md-6" href="{% url 'article' blog.id%}">continue</a>
-                            <hr class="mt-4"></hr>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div> {% endcomment %}
-
-            <div class="row">
-                {% for blog in blogs %}
-                <div class="col-sm-6 p-4">
-                  <div class="card bg-dark border-secondary">
-                    <div class="card-body">
-                      <h5 class="card-title">{{blog.title}}</h5>
-                      <p class="card-text text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{blog.description.plain|slice:"60"}}</p>
-                      <div>
-                        <small class="text-muted mx-2">{{blog.created|date}}</small>
-                        <a style="background: #37827b;" href="{% url 'article' blog.id%}" class="mx-auto btn btn-success float-end" style="width: 9rem;">continue</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        {% if blogs.has_other_pages %}
-        <div class="d-flex justify-content-center p-4">
-            <div class="btn-group" role="group" aria-label="Item pagination">
-                {% if blogs.has_previous %}
-                    <a href="?page={{ blogs.previous_page_number }}" class="btn btn-outline-secondary">&laquo;</a>
-                {% endif %}
-        
-                {% for page_number in blogs.paginator.page_range %}
-                    {% if blogs.number == page_number %}
-                        <button style="background: #37827b;" class="btn btn-outline-success active">
-                            <span>{{ page_number }} <span class="sr-only"></span></span>
-                        </button>
-                    {% else %}
-                        <a href="?page={{ page_number }}" class="btn btn-outline-secondary">
-                            {{ page_number }}
-                        </a>
-                    {% endif %}
-                {% endfor %}
-        
-                {% if blogs.has_next %}
-                    <a href="?page={{ blogs.next_page_number }}" class="btn btn-outline-secondary">&raquo;</a>
-                {% endif %}
-            </div>
-        </div>
-        {% endif %}
-        
-    </div>
+<section class="page-section container-wide">
+  <header class="page-intro">
+    <div><p class="eyebrow"><span></span> Notes &amp; ideas</p><h1>Writing about code, systems, and the things I learn.</h1></div>
+    <p>A collection of practical notes from building backend software and exploring technology.</p>
+  </header>
+  <nav class="filter-bar" aria-label="Filter articles by topic">
+    <span class="filter-label">Topics</span>
+    <a class="filter-chip{% if not keyword_filter %} active{% endif %}" href="{% url 'blog' %}">All</a>
+    {% for keyword in keywords %}<a class="filter-chip{% if keyword_filter and keyword.name == keyword_name %} active{% endif %}" href="{% url 'blog_with_keyword' keyword.name %}">{{ keyword.name }}</a>{% endfor %}
+  </nav>
+  <div class="article-grid">
+    {% for blog in blogs %}
+    <a class="article-card" href="{% url 'article' blog.id %}">
+      <div class="meta"><span>ARTICLE</span><time datetime="{{ blog.created|date:'Y-m-d' }}">{{ blog.created|date:"M d, Y" }}</time></div>
+      <h2>{{ blog.title }}</h2><p>{{ blog.description.plain|truncatechars:150 }}</p>
+      <span class="read-more"><span>Read article</span><span aria-hidden="true">↗</span></span>
+    </a>
+    {% empty %}<div class="empty-state"><h2>No articles here yet.</h2><p>Try another topic or check back soon.</p></div>{% endfor %}
+  </div>
+  {% if blogs.has_other_pages %}<nav class="pagination" aria-label="Article pages">
+    {% if blogs.has_previous %}<a href="?page={{ blogs.previous_page_number }}" aria-label="Previous page">←</a>{% endif %}
+    {% for page_number in blogs.paginator.page_range %}{% if blogs.number == page_number %}<span class="current" aria-current="page">{{ page_number }}</span>{% else %}<a href="?page={{ page_number }}">{{ page_number }}</a>{% endif %}{% endfor %}
+    {% if blogs.has_next %}<a href="?page={{ blogs.next_page_number }}" aria-label="Next page">→</a>{% endif %}
+  </nav>{% endif %}
+</section>
 {% endblock %}
