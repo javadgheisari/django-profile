@@ -1,6 +1,7 @@
 from django.db import models
 from django_quill.fields import QuillField
 from django.template.defaultfilters import truncatechars
+from django_ckeditor_5.fields import CKEditor5Field
 
 class Keyword(models.Model):
     name = models.CharField(max_length=256)
@@ -11,6 +12,10 @@ class Keyword(models.Model):
 class Blog(models.Model):
     title = models.CharField(max_length=256)
     description = QuillField()
+    ckeditor_description = CKEditor5Field(
+        config_name="default",
+        blank=True,
+    )
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
     url = models.URLField(blank=True, null=True, default='')
