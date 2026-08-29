@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'me.apps.MeConfig',
-    'django_quill'
+    "django_ckeditor_5",
 ]
 
 MIDDLEWARE = [
@@ -104,6 +104,52 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+
+CKEDITOR_5_CONFIGS = {
+    "default": {
+        "licenseKey": "GPL",
+        "toolbar": [
+            "heading", "|",
+            "bold", "italic", "link",
+            "fontColor", "fontBackgroundColor", "|",
+            "bulletedList", "numberedList",
+            "blockQuote", "code", "codeBlock", "uploadImage",
+            "|", "undo", "redo",
+        ],
+        "fontColor": {
+            "colors": [
+                {"color": "#ffffff", "label": "White"},
+                {"color": "#c7d2cd", "label": "Body text"},
+                {"color": "#b7f34a", "label": "Accent"},
+                {"color": "#ff9470", "label": "Orange"},
+                {"color": "#78d6c7", "label": "Teal"},
+            ],
+            "columns": 5,
+        },
+        "fontBackgroundColor": {
+            "colors": [
+                {"color": "#182722", "label": "Dark green"},
+                {"color": "#0d1714", "label": "Code background"},
+                {"color": "#b7f34a", "label": "Accent"},
+            ],
+            "columns": 3,
+        },
+        "codeBlock": {
+            "languages": [
+                {"language": "plaintext", "label": "Plain text"},
+                {"language": "python", "label": "Python"},
+                {"language": "bash", "label": "Shell"},
+                {"language": "javascript", "label": "JavaScript"},
+                {"language": "html", "label": "HTML"},
+                {"language": "css", "label": "CSS"},
+                {"language": "sql", "label": "SQL"},
+            ]
+        },
+    }
+}
+
+CKEDITOR_5_UPLOAD_FILE_TYPES = ["jpeg", "jpg", "png", "gif", "webp"]
+
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/
 
@@ -129,7 +175,6 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Base url to serve media files
-# MEDIA_URL = 'media/'
-# Path where media is stored
-# MEDIA_ROOT = os.path.join(BASE_DIR, 'media/')
+# User-uploaded article images
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
