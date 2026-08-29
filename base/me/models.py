@@ -1,7 +1,8 @@
+from html import unescape
+
 from django.db import models
-from django_quill.fields import QuillField
-from django.template.defaultfilters import truncatechars
 from django_ckeditor_5.fields import CKEditor5Field
+from django.template.defaultfilters import striptags, truncatechars
 
 class Keyword(models.Model):
     name = models.CharField(max_length=256)
@@ -11,8 +12,7 @@ class Keyword(models.Model):
 
 class Blog(models.Model):
     title = models.CharField(max_length=256)
-    description = QuillField()
-    ckeditor_description = CKEditor5Field(
+    description = CKEditor5Field(
         config_name="default",
         blank=True,
     )
@@ -25,8 +25,12 @@ class Blog(models.Model):
         return self.title
     
     @property
+    def plain_description(self):
+        return unescape(striptags(self.description))
+
+    @property
     def short_description(self):
-        return truncatechars(self.description.plain, 100)
+        return truncatechars(self.plain_description, 100)
     
     class Meta:
         verbose_name = "Article"
