@@ -15,7 +15,7 @@
     {% for blog in blogs %}
     <a class="article-card" href="{% url 'article' blog.id %}">
       <div class="meta"><span>ARTICLE</span><time datetime="{{ blog.created|date:'Y-m-d' }}">{{ blog.created|date:"M d, Y" }}</time></div>
-      <h2>{{ blog.title }}</h2><p>{{ blog.description.plain|truncatechars:150 }}</p>
+      <h2>{{ blog.title }}</h2><p>{{ blog.plain_description|truncatechars:150 }}</p>
       <span class="read-more"><span>Read article</span><span aria-hidden="true">↗</span></span>
     </a>
     {% empty %}<div class="empty-state"><h2>No articles here yet.</h2><p>Try another topic or check back soon.</p></div>{% endfor %}

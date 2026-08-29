@@ -1,0 +1,80 @@
+/* Dark CKEditor theme for the Django article editor. */
+.ck-editor-container .ck.ck-editor {
+    --ck-color-base-background: #111f1b;
+    --ck-color-base-foreground: #182722;
+    --ck-color-base-border: #31433d;
+    --ck-color-toolbar-background: #15231f;
+    --ck-color-toolbar-border: #31433d;
+    --ck-color-panel-background: #15231f;
+    --ck-color-panel-border: #31433d;
+    --ck-color-dropdown-panel-background: #15231f;
+    --ck-color-list-background: #15231f;
+    --ck-color-list-button-hover-background: #22342e;
+    --ck-color-button-default-background: transparent;
+    --ck-color-button-default-hover-background: #22342e;
+    --ck-color-button-default-active-background: #2a3d36;
+    --ck-color-button-on-background: #2a3d36;
+    --ck-color-button-on-hover-background: #344a42;
+    --ck-color-button-default-disabled-background: transparent;
+    --ck-color-text: #e8efeb;
+    --ck-color-focus-border: #b7f34a;
+}
+
+.ck-editor-container .ck.ck-toolbar,
+.ck-editor-container .ck.ck-dropdown__panel,
+.ck-editor-container .ck.ck-list,
+.ck-editor-container .ck.ck-balloon-panel {
+    background: #15231f;
+    border-color: #31433d;
+    color: #e8efeb;
+}
+
+.ck-editor-container .ck.ck-button,
+.ck-editor-container a.ck.ck-button,
+.ck-editor-container .ck.ck-list__item .ck-button {
+    color: #e8efeb;
+}
+
+.ck-editor-container .ck.ck-button .ck-icon,
+.ck-editor-container a.ck.ck-button .ck-icon {
+    color: currentColor;
+}
+
+.ck-editor-container .ck.ck-editor__main > .ck-editor__editable {
+    min-height: 360px;
+    background: #0d1714;
+    border-color: #31433d;
+    color: #c7d2cd;
+    caret-color: #b7f34a;
+}
+
+.ck-editor-container .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+    border-color: #b7f34a;
+    box-shadow: 0 0 0 1px #b7f34a;
+}
+
+.ck-editor-container .ck.ck-editor__editable .ck-placeholder::before {
+    color: #7e9189;
+}
+
+.ck-editor-container .ck-content h1,
+.ck-editor-container .ck-content h2,
+.ck-editor-container .ck-content h3,
+.ck-editor-container .ck-content h4 {
+    color: #f3f7f5;
+}
+
+.ck-editor-container .ck-content a {
+    color: #b7f34a;
+}
+
+.ck-editor-container .ck-content pre {
+    background: #08110f;
+    border-color: #31433d;
+    color: #dce7e1;
+}
+
+.ck-editor-container .ck-content blockquote {
+    border-left-color: #b7f34a;
+    color: #aebdb6;
+}

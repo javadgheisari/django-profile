@@ -1,12 +1,25 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ article.title }} — Javad Gheisari{% endblock %}
+{% block link %}
+  <link rel="stylesheet" href="{% static 'django_ckeditor_5/dist/styles.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css">
+{% endblock %}
 {% block content %}
 <article class="article-layout">
   <a class="back-link" href="{% url 'blog' %}"><span aria-hidden="true">←</span> Back to writing</a>
   <header class="article-header"><p class="eyebrow"><span></span> Article</p><h1>{{ article.title }}</h1><div class="article-meta"><time datetime="{{ article.created|date:'Y-m-d' }}">Published {{ article.created|date:"F d, Y" }}</time></div></header>
-  <div class="article-content">{{ article.description.html|safe }}
+  <div class="article-content ck-content">{{ article.description|safe }}
     {% if article.url %}<p class="source-link"><a class="button button-secondary" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">Read the original source <span aria-hidden="true">↗</span></a></p>{% endif %}
   </div>
   <footer class="article-end"><a class="back-link" href="{% url 'blog' %}">← All articles</a><a class="button button-primary" href="{% url 'me' %}">Visit home</a></footer>
 </article>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js"></script>
+  <script>
+    document.querySelectorAll(".article-content pre code").forEach((block) => {
+      hljs.highlightElement(block);
+    });
+  </script>
 {% endblock %}
