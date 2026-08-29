@@ -1,7 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.views import View
 from django.views.generic import ListView
 from django.core.paginator import Paginator
+from django.db.models import Q
 from .models import Blog, Keyword
 
 class MeView(View):
@@ -24,7 +25,7 @@ class BlogView(ListView):
     model = Blog
 
     def get(self, request, keyword=None):
-        blogs = Blog.objects.all().order_by('-created')
+        blogs = Blog.objects.all().order_by('-created', '-pk')
         keywords = Keyword.objects.all()
 
         keyword_filter = False
@@ -46,6 +47,22 @@ class ArticleٰView(View):
     template_name = 'article.html'
 
     def get(self, request, article_id):
-        article = Blog.objects.get(id=article_id)
+        article = get_object_or_404(Blog, id=article_id)
+        next_article = (
+            Blog.objects
+            .filter(
+                Q(created__lt=article.created)
+                | Q(created=article.created, pk__lt=article.pk)
+            )
+            .order_by('-created', '-pk')
+            .first()
+        )
 
-        return render(request, self.template_name, {'article': article})
+        return render(
+            request,
+            self.template_name,
+            {
+                'article': article,
+                'next_article': next_article,
+            },
+        )
