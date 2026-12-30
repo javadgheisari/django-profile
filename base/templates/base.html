@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08110f">
   <meta name="description" content="Javad Gheisari — backend developer, Python enthusiast, and problem solver.">
@@ -24,14 +24,15 @@
     <header class="site-header container-wide">
       <a class="brand" href="{% url 'me' %}" aria-label="Javad Gheisari, home"><span class="brand-mark">JG</span><span class="brand-name">Javad Gheisari</span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="{% url 'me' %}"{% if request.resolver_match.url_name == 'me' %} class="active" aria-current="page"{% endif %}>Home</a>
-        <a href="{% url 'blog' %}"{% if 'blog' in request.resolver_match.url_name or request.resolver_match.url_name == 'article' %} class="active" aria-current="page"{% endif %}>Writing</a>
+        <a href="{% url 'blog' %}"{% if 'blog' in request.resolver_match.url_name or request.resolver_match.url_name == 'article' %} class="active" aria-current="page"{% endif %}>Blog</a>
+        <a href="{% url 'me' %}#skills">Skills</a>
+        <a href="{% url 'me' %}#certifications">Credentials</a>
+        <a href="{% url 'me' %}#contact">Contact</a>
         <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button>
-        <a class="nav-cta" href="mailto:javad.gheisarii@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main-content">{% block content %}{% endblock %}</main>
-    {% block footer %}<footer class="site-footer container-wide"><p>Designed &amp; built by Javad Gheisari.</p><a href="mailto:javad.gheisarii@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></footer>{% endblock %}
+    {% block footer %}<footer class="site-footer container-wide"><p>Designed &amp; built by Javad Gheisari.</p><a href="{% url 'me' %}#contact">Get in touch <span aria-hidden="true">↗</span></a></footer>{% endblock %}
   </div>
   <script src="{% static 'theme.js' %}"></script>
   {% block scripts %}{% endblock %}

@@ -6,19 +6,22 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/styles/github-dark.min.css">
 {% endblock %}
 {% block content %}
-<article class="article-layout">
-  <a class="back-link" href="{% url 'blog' %}"><span aria-hidden="true">←</span> Back to writing</a>
+<article class="article-layout" id="article-top">
+  <a class="back-link" href="{% url 'blog' %}"><span aria-hidden="true">←</span> Back to blog</a>
   <header class="article-header"><p class="eyebrow"><span></span> Article</p><h1>{{ article.title }}</h1><div class="article-meta"><time datetime="{{ article.created|date:'Y-m-d' }}">Published {{ article.created|date:"F d, Y" }}</time></div></header>
   <div class="article-content ck-content">{{ article.description|safe }}
     {% if article.url %}<p class="source-link"><a class="button button-secondary" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">Read the original source <span aria-hidden="true">↗</span></a></p>{% endif %}
   </div>
   <footer class="article-end">
     <a class="back-link" href="{% url 'blog' %}">← All articles</a>
-    {% if next_article %}
-      <a class="button button-primary" href="{% url 'article' next_article.id %}">Next article <span aria-hidden="true">→</span></a>
-    {% else %}
-      <a class="button button-secondary" href="{% url 'blog' %}">Browse all articles</a>
-    {% endif %}
+    <div class="article-end-actions">
+      <a class="button button-secondary" href="#article-top">Back to top <span aria-hidden="true">↑</span></a>
+      {% if next_article %}
+        <a class="button button-primary" href="{% url 'article' next_article.id %}">Next article <span aria-hidden="true">→</span></a>
+      {% else %}
+        <a class="button button-secondary" href="{% url 'blog' %}">Browse all articles</a>
+      {% endif %}
+    </div>
   </footer>
 </article>
 {% endblock %}

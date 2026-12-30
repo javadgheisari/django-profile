@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Blog, Keyword
+from .models import Blog, Certification, Keyword
 
 class BlogAdmin(admin.ModelAdmin):
     list_display = ('title', 'short_description', 'created', 'updated')
@@ -13,3 +13,9 @@ class BlogAdmin(admin.ModelAdmin):
     
 admin.site.register(Blog, BlogAdmin)
 admin.site.register(Keyword)
+
+
+@admin.register(Certification)
+class CertificationAdmin(admin.ModelAdmin):
+    list_display = ("title", "link")
+    search_fields = ("title",)

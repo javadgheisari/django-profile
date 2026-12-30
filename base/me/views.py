@@ -3,13 +3,14 @@ from django.views import View
 from django.views.generic import ListView
 from django.core.paginator import Paginator
 from django.db.models import Q
-from .models import Blog, Keyword
+from .models import Blog, Certification, Keyword
 
 class MeView(View):
     template_name = 'me.html'
 
     def get(self, request):
-        return render(request, self.template_name)
+        certifications = Certification.objects.all().order_by("title")
+        return render(request, self.template_name, {"certifications": certifications})
 
 
 # class ResumeView(View):

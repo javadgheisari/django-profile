@@ -35,3 +35,12 @@ class Blog(models.Model):
     class Meta:
         verbose_name = "Article"
         verbose_name_plural = "Articles"
+
+
+class Certification(models.Model):
+    title = models.CharField(max_length=256)
+    image = models.ImageField(upload_to="certifications/")
+    link = models.URLField(blank=True, default="")
+
+    def __str__(self):
+        return self.title
