@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
 <section class="hero container-wide">
   <div class="hero-copy">
@@ -37,11 +38,17 @@
   <div class="certification-grid">
     {% for certification in certifications %}
     <article class="certification-card">
-      <img class="certification-image" src="{{ certification.image.url }}" alt="{{ certification.title }}">
+      <button class="certification-image-button" type="button" data-certification-image="{{ certification.image.url }}" data-certification-title="{{ certification.title }}" aria-label="View certificate: {{ certification.title }}">
+        <img class="certification-image" src="{{ certification.image.url }}" alt="">
+      </button>
       <div class="certification-details"><h3>{{ certification.title }}</h3>{% if certification.link %}<a class="certification-link" href="{{ certification.link }}" target="_blank" rel="noopener noreferrer">View certificate <span aria-hidden="true">↗</span></a>{% endif %}</div>
     </article>
     {% empty %}<p class="certification-empty">Certificates will appear here once added.</p>{% endfor %}
   </div>
+  <dialog class="certification-modal" id="certification-modal" aria-label="Certificate image preview">
+    <button class="certification-modal-close" type="button" aria-label="Close certificate preview">×</button>
+    <img class="certification-modal-image" alt="">
+  </dialog>
 </section>
 <section class="contact-banner container-wide" id="contact">
   <div class="contact-content">
@@ -62,3 +69,4 @@
   </div>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{% static 'certifications.js' %}"></script>{% endblock %}
